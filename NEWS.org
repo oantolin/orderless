@@ -2,6 +2,10 @@
 #+author: Omar Antolín Camarena
 #+language: en
 
+* Development
+
+- Drop obsolete function alias =orderless-escapable-split-on-space=.
+
 * Version 1.8 (2026-09-28)
 
 - New =orderless--metadata-get= function which can be advised.

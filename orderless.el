@@ -386,9 +386,6 @@ SEP defaults to space."
                     string 'fixedcase 'literal)
                    quo t))))
 
-(define-obsolete-function-alias 'orderless-escapable-split-on-space
-  #'orderless-escapable-split "1.6")
-
 (defun orderless--dispatch (dispatchers default string index total)
   "Run DISPATCHERS to compute matching styles for STRING.
 
