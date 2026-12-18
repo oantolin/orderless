@@ -588,10 +588,12 @@ This function is part of the `orderless' completion style."
   (or
    (pcase orderless-expand-substring
      ('nil nil)
-     ('prefix (completion-emacs21-try-completion string table pred point))
+     ;; Ignore t (unique match), since other candidates may still match
+     ;; the orderless pattern.
+     ('prefix (pcase (completion-emacs21-try-completion string table pred point)
+                ((and res (pred consp)) res)))
      (_ (pcase (completion-substring-try-completion string table pred point)
-          (`(,str . ,pt) (cons (substring str 0 pt) pt))
-          (res res))))
+          (`(,str . ,pt) (cons (substring str 0 pt) pt)))))
    (catch 'orderless--many
      (pcase-let ((`(,prefix ,regexps ,ignore-case ,pred)
                   (orderless--compile string table pred))

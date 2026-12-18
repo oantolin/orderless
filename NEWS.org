@@ -5,6 +5,8 @@
 * Development
 
 - Drop obsolete function alias =orderless-escapable-split-on-space=.
+- =orderless-try-completion=: Do not report a sole completion if only the
+  prefix or substring expansion is unique.
 
 * Version 1.8 (2026-09-28)
 
