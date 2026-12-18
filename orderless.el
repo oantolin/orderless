@@ -284,7 +284,7 @@ The COMPONENT is split at word endings, and each piece must match
 at a word boundary in the candidate.  This is similar to the
 `partial-completion' completion style."
   (orderless--separated-by '(zero-or-more nonl)
-    (cl-loop for prefix in (split-string component "\\>")
+    (cl-loop for prefix in (split-string component "\\>" t)
              collect `(seq word-boundary ,prefix))))
 
 (defun orderless-without-literal (component)
