@@ -116,7 +116,8 @@ as a flag and does not require input."
           (save-restriction
             (widen)
             (goto-char (point-min))
-            (ignore-errors (re-search-forward regexp nil 'noerror))))))))
+            (let ((case-fold-search completion-ignore-case))
+              (ignore-errors (re-search-forward regexp nil 'noerror)))))))))
 
 (defun orderless-kwd-documentation (pred regexp)
   "Match documentation against PRED and REGEXP."
